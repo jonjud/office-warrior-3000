@@ -48,11 +48,16 @@ func _ready() -> void:
 	add_child(stapler)
 
 	camera = Camera3D.new()
-	camera.position = Vector3(0, 14, 10)
+	camera.top_level = true
+	camera.position = global_position + Vector3(0, 14, 10)
 	camera.rotation_degrees = Vector3(-55, 0, 0)
-	camera.current = true
 	camera.fov = 55
 	add_child(camera)
+	camera.make_current()
+
+func _process(_delta: float) -> void:
+	if is_instance_valid(camera):
+		camera.global_position = global_position + Vector3(0, 14, 10)
 
 func _physics_process(delta: float) -> void:
 	var input_dir := Vector2(
